@@ -57,5 +57,19 @@ tabs.forEach((tab, i) => {
 
 const year = $('[data-year]');
 if (year) year.textContent = new Date().getFullYear();
+// conhecimentos: carrossel contínuo (4 cópias, anda 25% e recomeça)
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  $$('.marquee').forEach(m => {
+    const track = m.querySelector('.marquee__track');
+    const base = Array.from(track.children);
+    for (let i = 0; i < 3; i++) base.forEach(el => {
+      const c = el.cloneNode(true);
+      c.setAttribute('aria-hidden', 'true');
+      track.appendChild(c);
+    });
+    m.classList.add('is-on');
+  });
+}
+
 window.__sw = true;
 })();
